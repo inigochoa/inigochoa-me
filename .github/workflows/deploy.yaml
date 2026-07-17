@@ -25,14 +25,10 @@ jobs:
         run: |
           git clone --depth 1 https://codeberg.org/inigochoa/inigochoa-me.git site
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
       - name: Build Astro site
-        uses: withastro/action@v3
+        uses: withastro/action@v6
         with:
+          package-manager: pnpm@latest
           path: site
 
   deploy:
